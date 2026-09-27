@@ -643,3 +643,54 @@ on the penalty claims.
 **R1 is a different code.** May 2026 also carries several notifications under the
 **Code on Wages, 2019**, which is R1's instrument. They are leads for R1's own
 commencement question, which is separate from this one.
+
+## The penalty claims, read — 2026-09-28
+
+For the PE1–PE3 row in `docs/PROJECT_STATUS.md`, *Open gaps*. Nothing new was
+downloaded. Two sources were read: the EPF Scheme, 2026, already held from the
+D-S1 lookup (`CG-DL-E-01072026-273957`), and ss. 127 and 128 of the Code on
+Social Security, 2020, on India Code (`indiacode.gov.in`, Legislative Department).
+
+**The Government's own notified text treats the 1952 Act as repealed.** The EPF
+Scheme, 2026 (G.S.R. 525(E), 29 June 2026) is made under s. 15(1)(a) of the Code
+*"in supersession of the Employees' Provident Funds Scheme, 1952"*, and para
+2(1)(m) defines **"Repealed Act"** as *"the Employees' Provident & Miscellaneous
+Provisions Act, 1952 (19 of 1952)"*. It then runs both regimes side by side by
+period. Its damages amnesty (VISHWAS, 2026) covers cases *"under section 14B of
+the Repealed Act … or under section 128 of the Code, as the case may be"*, and
+interest *"under section 7Q of the Repealed Act or section 127 of the Code"*.
+This is strong evidence that the repeal has taken effect. **It is not the
+commencement notification itself**, which is below and not yet read.
+
+| Claim | Code provision (read on India Code) | 2026 Scheme | What it means for the claim |
+|---|---|---|---|
+| **PE1**: 7Q interest, 1% a month, *"fixed by the Act"* | **s. 127**: simple interest *"at such rate as may be notified from time to time by the Central Government"* | Para 13(7) makes exempted establishments liable *"for interest and damages under sections 127 and 128 of the Code"* | **The instrument is wrong, and so is the claim that the Act fixes the rate.** Under the Code, the rate is set by notification. The 1% may still be right, but only the s. 127 notification can say. |
+| **PE2**: 14B damages, flat 1% a month (15 June 2024 notification under para 32A) | **s. 128**: damages *"not exceeding the amount of arrears"*, levied *"in the manner as may be specified in the respective schemes"* | **Para 23(1)**: 0.25% of arrears a month for a default of *"less than two months"*; 0.50% for *"more than two months and less than four months"*; 1% for *"more than four months"*. **Para 23(2)** applies the same rates to para 32A defaults from 14 June 2024. | **The instrument is wrong and the rate is out of date.** The flat 1% is displaced, back to 14 June 2024. Taking each band's rate for the whole period, the batch audit's presets overstate damages at 1 month (1% shown, 0.25% due) and 3 months (3% shown, 1.5% due). They match at 6 and 12 months. |
+| **PE3**: damages capped at 100% of arrears, under s. 14B | **s. 128** itself: *"an amount not exceeding the amount of arrears"* | Para 23(1) repeats it | **The value holds, and now sits in the Code.** Only the instrument is wrong. |
+
+**Two readings that are not this lookup's to make** are in `docs/CA_REVIEW_PACKET.md`
+§4. Does the band's rate apply to the whole period? And the table as worded
+has no row for a default of exactly two or exactly four months.
+
+**The commencement notification, found by title and not read.** The Ministry of
+Labour and Employment's Gazette listing for November 2025 carries *"Notification
+regarding implementation of the Code on Social Security 2020"*, 21 November 2025.
+India Code's own E-Gazette list for the Act does not include it. It shows only
+a 3 May 2023 notification under s. 1(3), which by its date is a partial one. So
+**India Code's list is incomplete, and the Gazette is the source.**
+
+| Lead | Gazette ID | Size | Bears on |
+|---|---|---|---|
+| Notification regarding implementation of the Code on Social Security 2020, 21-Nov-2025 | `CG-DL-E-21112025-267882` | 2.23 MB | When s. 164 commenced (all three) |
+| Section 127 regarding simple interest, 29-May-2026, *"Date of Applicability: 21/11/2025"* | `CG-DL-E-30052026-272998` | 0.89 MB | PE1's rate |
+| Section 128 regarding damages, 29-May-2026 | `CG-DL-E-30052026-272999` | 0.98 MB | PE2 and PE3; possibly only the authorised officer |
+| *R1's, separate:* Notification regarding implementation of the Code on Wages 2019, 21-Nov-2025 | `CG-DL-E-21112025-267885` | 1.96 MB | **R1 only.** Different code, different question. |
+
+None of these was downloaded. Each needs the owner's approval first, as
+established.
+
+**Still unexplained, and not argued away here:** the 9 September 2026
+investment-pattern amendment issued under the 1952 Act's s. 17(3)(a). The
+Scheme's "Repealed Act" is evidence that the repeal has bitten. That
+notification is evidence in the other direction, and one does not cancel the
+other.

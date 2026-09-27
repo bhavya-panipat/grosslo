@@ -170,6 +170,14 @@ At Rs 60,00,000 CTC that reading gives Rs 19,500 a year: Rs 18,000 of admin char
 
 (1) Are both readings right? (2) **The admin-charge rate.** EPF Scheme para 29(1) says the percentage is fixed by separate notification. None under the 2026 scheme was found in the Gazette, searching the Ministry of Labour's and EPFO's listings for May to September 2026 by title. The last Gazette rate is 0.50% of pay, with a Rs 500 monthly minimum per establishment (S.O. 2011(E), 2018), made under the 1952 scheme. Does it still apply through s. 164(2)(a) of the Code, which keeps notifications under the repealed Acts in force as if made under the Code, "to the extent they are not contrary", "till they are repealed"? **The EDLI rate is settled:** S.O. 3581(E) specifies one-half per cent of wages from 29 June 2026, under s. 16(1)(c). (3) Is EDLI's own administrative charge still nil under the 2026 scheme? S.O. 828(E) set it nil for the 1976 scheme, and para 6 of the 2026 scheme mentions administrative charges. (4) This tool uses basic alone as the wage base. The Code on Social Security defines "wages" in s. 2(88). Is basic-only acceptable? This is a question of the same kind as R1's, but under a different code (R1's turns on the Code on Wages, s. 2(y)), so its answer must not be read across.
 
+### The batch audit's penalty scenario — Code on Social Security, s. 128 and EPF Scheme, 2026, para 23
+
+*Relied on by `penalty_exposure.py`, which the batch audit shows as an illustrative table. Tracked as PE1–PE3 in `legal_claims.py`; nothing changed yet.*
+
+The scenario charges damages on delayed PF at a flat 1% of arrears a month, citing s. 14B of the EPF & MP Act, 1952 and the June 2024 amendment to para 32A. The EPF Scheme, 2026 (G.S.R. 525(E), 29 June 2026) calls that Act the "Repealed Act". Its para 23(1), made under s. 128 of the Code, sets damages *"not exceeding the amount of arrears"* at 0.25% of arrears a month for a default of *"Less than two months"*, 0.50% for *"More than two months and less than four months"* and 1% for *"More than four months"*. Para 23(2) applies the same rates to para 32A defaults from 14 June 2024.
+
+(1) Does the rate for the band a default falls in apply to the whole period? This tool would read it so. On that reading, its 1-, 3-, 6- and 12-month presets give 0.25%, 1.5%, 6% and 12% of arrears, against 1%, 3%, 6% and 12% shown today. (2) As worded, no row covers a default of exactly two or exactly four months. Which rate applies? (3) For a default arising today, do ss. 127 and 128 of the Code govern entirely, with ss. 7Q and 14B reaching only earlier periods (the Scheme's *"as the case may be"*)? The Code's commencement notification of 21 November 2025 has been found and not yet read.
+
 ---
 
 ## 5. How to sign off

@@ -511,6 +511,32 @@ def render_document() -> str:
         "kind as R1's, but under a different code (R1's turns on the Code on "
         "Wages, s. 2(y)), so its answer must not be read across.",
         "",
+        "### The batch audit's penalty scenario — Code on Social Security, s. 128 and EPF Scheme, 2026, para 23",
+        "",
+        "*Relied on by `penalty_exposure.py`, which the batch audit shows as an "
+        "illustrative table. Tracked as PE1–PE3 in `legal_claims.py`; nothing "
+        "changed yet.*",
+        "",
+        "The scenario charges damages on delayed PF at a flat 1% of arrears a "
+        "month, citing s. 14B of the EPF & MP Act, 1952 and the June 2024 "
+        "amendment to para 32A. The EPF Scheme, 2026 (G.S.R. 525(E), 29 June "
+        "2026) calls that Act the \"Repealed Act\". Its para 23(1), made under "
+        "s. 128 of the Code, sets damages *\"not exceeding the amount of "
+        "arrears\"* at 0.25% of arrears a month for a default of *\"Less than "
+        "two months\"*, 0.50% for *\"More than two months and less than four "
+        "months\"* and 1% for *\"More than four months\"*. Para 23(2) applies "
+        "the same rates to para 32A defaults from 14 June 2024.",
+        "",
+        "(1) Does the rate for the band a default falls in apply to the whole "
+        "period? This tool would read it so. On that reading, its 1-, 3-, 6- "
+        "and 12-month presets give 0.25%, 1.5%, 6% and 12% of arrears, "
+        "against 1%, 3%, 6% and 12% shown today. (2) As worded, no row covers "
+        "a default of exactly two or exactly four months. Which rate applies? "
+        "(3) For a default arising today, do ss. 127 and 128 of the Code "
+        "govern entirely, with ss. 7Q and 14B reaching only earlier periods "
+        "(the Scheme's *\"as the case may be\"*)? The Code's commencement "
+        "notification of 21 November 2025 has been found and not yet read.",
+        "",
         "---",
         "",
         "## 5. How to sign off",
