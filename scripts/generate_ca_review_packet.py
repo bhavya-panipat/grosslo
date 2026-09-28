@@ -525,7 +525,9 @@ def render_document() -> str:
         "arrears\"* at 0.25% of arrears a month for a default of *\"Less than "
         "two months\"*, 0.50% for *\"More than two months and less than four "
         "months\"* and 1% for *\"More than four months\"*. Para 23(2) applies "
-        "the same rates to para 32A defaults from 14 June 2024.",
+        "the same rates to para 32A defaults from 14 June 2024. The pairing of "
+        "each band with its rate was checked against the printed table (page "
+        "78 of the Gazette issue), not only a text extraction of it.",
         "",
         "(1) Does the rate for the band a default falls in apply to the whole "
         "period? This tool would read it so. On that reading, its 1-, 3-, 6- "
