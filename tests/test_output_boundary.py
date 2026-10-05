@@ -453,5 +453,128 @@ class TestRealAiBackedResponses(unittest.TestCase):
                     self.assertTrue(all(isinstance(value, str) for _, value in resolved))
 
 
+# Paths whose model-authored text is a VERBATIM copy of text checked elsewhere
+# in the same payload. Each entry names where the original is checked, because
+# "it is covered somewhere" is the claim being made and it has to be checkable.
+#
+# A copy is safe only while it stays verbatim and its origin travels with it.
+# Neither property is enforced by the copier, so an entry here is a promise this
+# register makes visible rather than a property the code guarantees.
+KNOWN_VERBATIM_COPIES = {
+    # orchestration.classify_row() quotes flag["message"] and check["message"]
+    # into reasons, prefixed with the rule id and severity. The same strings are
+    # checked in the compliance / guardrail sections, which travel with it in
+    # the response and in a stored row read (_row_to_dict returns computed
+    # alongside orchestration).
+    "orchestration.reasons": "compliance.flags[].message",
+}
+
+SENTINEL = "ZQXMODELTEXT"
+
+
+def _sentinel_strings(node, path=""):
+    """(path, value) for every string carrying the sentinel."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield from _sentinel_strings(value, f"{path}.{key}" if path else key)
+    elif isinstance(node, (list, tuple)):
+        for index, value in enumerate(node):
+            yield from _sentinel_strings(value, f"{path}[{index}]")
+    elif isinstance(node, str) and SENTINEL in node:
+        yield path, node
+
+
+class TestEveryPieceOfModelTextIsDiscoverable(unittest.TestCase):
+    """
+    The half of the ai_backed gap that the module itself cannot close
+    (docs/PROJECT_STATUS.md). Discovery follows a section's own declaration, so
+    a section that declares NEITHER key is invisible — and nothing in a payload
+    distinguishes model text from deterministic text, so no rule inside
+    output_boundary.py can notice.
+
+    A test can, by marking the model's output and then looking for the marks.
+    Every sentinel-bearing string must sit in a section the boundary discovers,
+    or be a registered verbatim copy. A new AI call site whose section forgets
+    to declare itself fails here, which is the thing that previously could not
+    fail anywhere.
+    """
+
+    def _marked_response(self):
+        """
+        Every model reply marked, not just some. The shared _real_response
+        hardcodes the EXPLAINER's text, so a census built on it cannot see text
+        copied out of the explanation — which a sabotage proved by passing:
+        an undeclared section copying response["explanation"] went unnoticed.
+        A census is only as wide as what it marks.
+        """
+        import app as flask_app
+
+        def create(**kwargs):
+            system = kwargs.get("system", "")
+            payload = json.loads(kwargs["messages"][0]["content"])
+            if system == ai_layer.COMPLIANCE_SYSTEM_PROMPT:
+                text = "\n".join(
+                    SENTINEL + " This structure sets Basic below the 50% floor the "
+                    "Code on Wages 2025 requires." for _flag in payload)
+            elif system == ai_layer.EXPLAINER_SYSTEM_PROMPT:
+                text = SENTINEL + " The recommended regime is cheaper for this structure."
+            else:
+                text = SENTINEL + " Ask HR to raise Basic toward the floor."
+            response = Mock()
+            response.content = [Mock(text=text)]
+            response.usage = None
+            return response
+
+        with patch("ai_layer._client", Mock(messages=Mock(create=Mock(side_effect=create)))):
+            response, _ = flask_app._build_optimize_response(
+                R1_ONLY["ctc"], R1_ONLY["rent_paid"], R1_ONLY["city"],
+                R1_ONLY["nps_opted"], R1_ONLY["current_extracted"], False, skip_ai=False)
+        return response
+
+    def test_the_marked_text_actually_reaches_the_response(self):
+        # Without this the test below passes vacuously the day the harness
+        # stops producing AI-backed sections — which is exactly how the first
+        # version of this census fooled me.
+        response = self._marked_response()
+        self.assertGreaterEqual(len(list(_sentinel_strings(response))), 3, response)
+
+    def test_every_marked_string_is_in_a_discovered_section(self):
+        response = self._marked_response()
+        discovered = {path for path, _ in ob._ai_sections(response)}
+        self.assertTrue(discovered, "no AI sections at all — harness broken, not a pass")
+        for path, _value in _sentinel_strings(response):
+            with self.subTest(path=path):
+                owner = next((d for d in sorted(discovered, key=len, reverse=True)
+                              if d == "" or path == d or path.startswith(d + ".")
+                              or path.startswith(d + "[")), None)
+                registered = any(path.startswith(k) for k in KNOWN_VERBATIM_COPIES)
+                self.assertTrue(owner is not None or registered,
+                                f"{path} carries model text, is in no section the boundary "
+                                f"discovers, and is not a registered verbatim copy")
+
+    def test_the_registered_copy_is_still_a_copy_and_its_origin_still_travels(self):
+        # The register's promise, checked rather than asserted. orchestration is
+        # built in the submissions path, so it is assembled here the same way
+        # app.py does it.
+        from orchestration import classify_row
+        response = self._marked_response()
+        orchestration = classify_row(response["compliance"], response.get("guardrail"))
+        reasons = orchestration["reasons"]
+        self.assertTrue(any(SENTINEL in r for r in reasons), reasons)
+
+        # Verbatim: every marked reason must CONTAIN a message checked at the
+        # origin, not a reworded version of one.
+        originals = [f["message"] for f in response["compliance"]["flags"]]
+        for reason in [r for r in reasons if SENTINEL in r]:
+            self.assertTrue(any(original in reason for original in originals),
+                            f"reason is no longer a verbatim copy: {reason}")
+
+        # And the origin travels with it: a row carrying orchestration carries
+        # the section the register points at.
+        row = {"computed": response, "orchestration": orchestration}
+        self.assertIn("compliance", row["computed"])
+        self.assertTrue(ob._ai_sections(row), "origin section not discoverable in the row")
+
+
 if __name__ == "__main__":
     unittest.main()

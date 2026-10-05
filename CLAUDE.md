@@ -75,8 +75,14 @@ to be true of a run before you may quote its number.
 Run it in a clean worktree pinned at a named commit, never in the shared tree:
 
 ```bash
-caffeinate -dimsu python3 -B -m unittest discover -s tests
+caffeinate -dimsu /usr/bin/python3 -B -m unittest discover -s tests
 ```
+
+**Spell out `/usr/bin/python3`.** As of 2026-10-05 a Homebrew Python 3.14 is first on
+`PATH` on this machine, and the project's dependencies are installed for the system 3.9:
+a bare `python3` fails at `import dotenv` before a single test runs. The failure is loud,
+but it looks like thirteen broken tests rather than a wrong interpreter, which is a
+minute wasted every time. `/usr/bin/python3 -c "import dotenv, psycopg"` settles it.
 
 `caffeinate -i` alone does not hold on battery and has silently invalidated
 runs. Compare the wall clock against unittest's own reported elapsed time:
